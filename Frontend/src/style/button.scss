@@ -1,0 +1,93 @@
+// ── Shared theme (mirrors home.scss / interview.scss / auth.scss) ─────────────
+$accent:         #c9a34d;
+$accent-bright:  #e6c576;
+$accent-deep:    #a3812f;
+$accent-ink:     #241b06;
+$bg-card:        #11152a;
+$border-color:   #262c4d;
+$text-primary:   #eef0f9;
+$font-body:      'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+.button {
+    position: relative;
+    overflow: hidden;
+
+    border: none;
+    outline: none;
+    padding-inline: 1.5rem;
+    padding-block: 0.75rem;
+    border-radius: 1rem;
+    cursor: pointer;
+
+    font-family: $font-body;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+
+    transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+
+    // Default / secondary look -- a quiet outlined button so the gold
+    // primary stays the one accent-filled action on the page.
+    background-color: transparent;
+    border: 1px solid $border-color;
+    color: $text-primary;
+
+    &:hover {
+        border-color: $accent;
+        background-color: rgba($accent, 0.08);
+    }
+
+    &.primary-button {
+        border: none;
+        background: linear-gradient(135deg, $accent-bright 0%, $accent 45%, $accent-deep 100%);
+        color: $accent-ink;
+        box-shadow: 0 8px 20px -8px rgba($accent, 0.55);
+
+        // Foil shimmer sweep on hover.
+        &::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+            transform: translateX(-120%) skewX(-12deg);
+        }
+
+        &:hover {
+            box-shadow: 0 10px 26px -8px rgba($accent, 0.7);
+            transform: translateY(-1px);
+
+            &::after {
+                animation: buttonShimmer 0.9s ease;
+            }
+        }
+    }
+
+    &:active {
+        transform: scale(0.96);
+    }
+
+    &:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+        transform: none;
+        box-shadow: none;
+    }
+}
+
+@keyframes buttonShimmer {
+    from { transform: translateX(-120%) skewX(-12deg); }
+    to   { transform: translateX(220%) skewX(-12deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .button {
+        transition: none;
+
+        &.primary-button:hover::after {
+            animation: none;
+        }
+    }
+}

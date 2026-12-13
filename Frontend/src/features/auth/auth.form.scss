@@ -1,0 +1,169 @@
+// ── Shared theme (mirrors home.scss / interview.scss) ─────────────────────────
+$bg-page:        #090c16;
+$bg-card:        #11152a;
+$bg-input:       #161a30;
+$border-color:   #262c4d;
+
+$text-primary:   #eef0f9;
+$text-secondary: #aab0cc;
+$text-muted:     #767d9e;
+
+$accent:         #c9a34d;
+$accent-bright:  #e6c576;
+$accent-ink:     #241b06;
+
+$font-display:   'Fraunces', Georgia, 'Times New Roman', serif;
+$font-body:      'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+main {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: $bg-page;
+    background-image: radial-gradient(ellipse 700px 500px at 50% 20%, rgba($accent, 0.10), transparent 60%);
+    font-family: $font-body;
+    color: $text-primary;
+    padding: 1.5rem;
+    box-sizing: border-box;
+
+    .form-container {
+        position: relative;
+        min-width: 350px;
+        max-width: 380px;
+        width: 100%;
+
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+
+        background-color: $bg-card;
+        border: 1px solid $border-color;
+        border-radius: 1rem;
+        padding: 2.25rem 2rem;
+        box-shadow:
+            0 1px 0 rgba($accent, 0.5) inset,
+            0 30px 60px -25px rgba(0, 0, 0, 0.55);
+
+        // Gold foil letterhead rule, matching the other pages.
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -1px;
+            right: -1px;
+            height: 2px;
+            border-radius: 1rem 1rem 0 0;
+            background: linear-gradient(90deg,
+                transparent 0%,
+                rgba($accent, 0.75) 20%,
+                $accent-bright 50%,
+                rgba($accent, 0.75) 80%,
+                transparent 100%);
+        }
+
+        // Assumed heading markup — remove if your form doesn't use these tags.
+        h1, h2 {
+            font-family: $font-display;
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            margin: 0;
+            text-align: center;
+        }
+
+        p {
+            font-size: 0.85rem;
+            color: $text-secondary;
+            text-align: center;
+            line-height: 1.55;
+            margin: -0.75rem 0 0;
+        }
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.1rem;
+    }
+
+    .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+
+        // Assumed label markup — remove if not present.
+        label {
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: $text-secondary;
+        }
+
+        input {
+            border: 1px solid $border-color;
+            outline: none;
+            padding-inline: 1rem;
+            padding-block: 0.75rem;
+            border-radius: 0.75rem;
+
+            background-color: $bg-input;
+            color: $text-primary;
+            font-family: $font-body;
+            font-size: 0.9rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+            &::placeholder {
+                color: $text-muted;
+            }
+
+            &:focus {
+                border-color: $accent;
+                box-shadow: 0 0 0 3px rgba($accent, 0.15);
+            }
+        }
+    }
+
+    // Assumed submit button — remove if your form uses a different selector.
+    button[type='submit'] {
+        margin-top: 0.25rem;
+        padding-block: 0.8rem;
+        border: none;
+        border-radius: 0.75rem;
+        cursor: pointer;
+
+        background: linear-gradient(135deg, $accent-bright 0%, $accent 100%);
+        color: $accent-ink;
+        font-family: $font-body;
+        font-size: 0.9rem;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        box-shadow: 0 8px 20px -8px rgba($accent, 0.55);
+        transition: transform 0.15s ease, box-shadow 0.2s ease;
+
+        &:hover {
+            box-shadow: 0 10px 26px -8px rgba($accent, 0.7);
+            transform: translateY(-1px);
+        }
+
+        &:active {
+            transform: translateY(0) scale(0.98);
+        }
+    }
+
+    a {
+        color: $accent-bright;
+        text-decoration: none;
+        font-size: 0.85rem;
+        text-align: center;
+        transition: color 0.2s ease;
+
+        &:hover {
+            color: $accent;
+            text-decoration: underline;
+        }
+    }
+}
